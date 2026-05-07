@@ -10,14 +10,6 @@ import ReportsTab from "./components/reports/ReportsTab.jsx";
 import ChatTab from "./components/chat/ChatTab.jsx";
 import SettingsPanel from "./components/settings/SettingsPanel.jsx";
 
-function progressToTheme(pct) {
-  if (pct >= 1.0) return "champion";
-  if (pct >= 0.75) return "stride";
-  if (pct >= 0.5) return "focused";
-  if (pct >= 0.25) return "morning";
-  return null;
-}
-
 export default function App() {
   const [tab, setTab] = useState("today");
   const [dayKey, setDayKey] = useState("");
@@ -31,7 +23,6 @@ export default function App() {
   const [toasts, setToasts] = useState([]);
   const [pendingGoalId, setPendingGoalId] = useState(null);
   const toastRef = useRef(0);
-  const themeRef = useRef(null);
 
   const addToast = useCallback((message, type = "success") => {
     const id = ++toastRef.current;
@@ -39,22 +30,6 @@ export default function App() {
     const duration = type === "reward" ? 7000 : 4000;
     setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), duration);
   }, []);
-
-  const handleThemeChange = useCallback((pct) => {
-    const t = progressToTheme(pct);
-    if (t === themeRef.current) return;
-    themeRef.current = t;
-    if (t) {
-      document.documentElement.setAttribute("data-theme", t);
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-  }, []);
-
-  useEffect(() => {
-    themeRef.current = null;
-    document.documentElement.removeAttribute("data-theme");
-  }, [dayKey]);
 
   useEffect(() => {
     async function boot() {
@@ -97,7 +72,6 @@ export default function App() {
             timer={timer}
             dayStartHour={dayStartHour}
             aiConfig={aiConfig}
-            onThemeChange={handleThemeChange}
           />
         )}
         {tab === "goals" && (

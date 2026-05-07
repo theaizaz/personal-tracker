@@ -6,6 +6,7 @@ import {
 } from "../../hooks/useDb.js";
 import { formatHM, friendlyDate } from "../../utils/time.js";
 import { callAI } from "../../utils/aiService.js";
+import { playCompletionChime } from "../../utils/sound.js";
 import TaskTimer from "./TaskTimer.jsx";
 
 function DailyStats({ dayKey, sessions }) {
@@ -28,7 +29,7 @@ function DailyStats({ dayKey, sessions }) {
   );
 }
 
-export default function TodayTab({ dayKey, addToast, timer, dayStartHour, aiConfig, onThemeChange }) {
+export default function TodayTab({ dayKey, addToast, timer, dayStartHour, aiConfig }) {
   const [tasks, setTasks] = useState([]);
   const [upcoming, setUpcoming] = useState([]);
   const [sessions, setSessions] = useState([]);
@@ -71,9 +72,7 @@ export default function TodayTab({ dayKey, addToast, timer, dayStartHour, aiConf
     const updatedTasks = tasks.map((t) => t.id === task.id ? { ...t, completed: 1 } : t);
     setTasks(updatedTasks);
 
-    const doneCount = updatedTasks.filter((t) => t.completed).length;
-    const total = updatedTasks.length;
-    onThemeChange?.(total > 0 ? doneCount / total : 0);
+    playCompletionChime();
 
     try {
       const reward = await callAI({

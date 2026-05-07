@@ -2,53 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Default theme (amber) ───────────────────────────── */
 :root {
-  --color-bg:           13 13 13;
-  --color-surface:      20 20 20;
-  --color-surface-2:    28 28 28;
-  --color-border:       34 34 34;
-  --color-border-2:     42 42 42;
-  --color-accent:       245 158 11;
-  --color-accent-hover: 217 119 6;
-  --color-muted:        107 114 128;
-  --color-text:         229 231 235;
-  --color-text-dim:     156 163 175;
-  --color-success:      16 185 129;
-  --color-danger:       239 68 68;
-}
-
-/* ── Theme variants ──────────────────────────────────── */
-[data-theme="morning"] {
-  --color-accent:       14 165 233;
-  --color-accent-hover: 2 132 199;
-}
-
-[data-theme="focused"] {
+  --color-bg:           9 9 13;
+  --color-surface:      15 15 22;
+  --color-surface-2:    22 22 32;
+  --color-border:       32 32 46;
+  --color-border-2:     44 44 62;
   --color-accent:       139 92 246;
-  --color-accent-hover: 124 58 237;
+  --color-accent-hover: 109 40 217;
+  --color-muted:        100 100 125;
+  --color-text:         220 220 235;
+  --color-text-dim:     140 140 165;
+  --color-success:      52 211 153;
+  --color-danger:       248 113 113;
 }
 
-[data-theme="stride"] {
-  --color-accent:       16 185 129;
-  --color-accent-hover: 5 150 105;
-}
-
-[data-theme="champion"] {
-  --color-accent:       244 63 94;
-  --color-accent-hover: 225 29 72;
-}
-
-/* ── Base reset + smooth theme transitions ───────────── */
-/* Elements WITH a Tailwind transition-* class override this via higher specificity */
 *, *::before, *::after {
   box-sizing: border-box;
-  transition:
-    background-color 0.45s ease,
-    border-color 0.45s ease,
-    color 0.45s ease,
-    fill 0.45s ease,
-    box-shadow 0.45s ease;
 }
 
 body {
